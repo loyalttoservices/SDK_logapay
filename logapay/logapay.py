@@ -1,3 +1,5 @@
+from typing import Union
+
 import requests
 
 from logapay.exceptions import APINotAuthenticated, APINotAuthorized, LogApayException
@@ -29,7 +31,7 @@ class LogapayAPI:
     LIST_TRANSACTION_URL="/v1/list-transactions"
     PREFUND_LIST="/v1/list-prefund"
     APPLICATION="/v1/application"
-    def __init__(self, token: str, debug=False, timeout: int | float = DEFAULT_TIMEOUT) -> None:
+    def __init__(self, token: str, debug=False, timeout: Union[int, float] = DEFAULT_TIMEOUT) -> None:
         self._token = token
         self._base = (
             LogapayAPI.BASE_ENDPOINT_TEST if debug else LogapayAPI.BASE_ENDPOINT
